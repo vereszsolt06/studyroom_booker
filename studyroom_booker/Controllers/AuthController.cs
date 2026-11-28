@@ -13,7 +13,7 @@ namespace studyroom_booker.Controllers;
 [Route("api/auth")]
 public class AuthController(IAuthService authService) : ControllerBase
 {
-    // POST /api/auth/login → 200 + felhasználó, és beállítja a cookie-t
+    // POST /api/auth/login
     [HttpPost("login")]
     public async Task<UserDto> Login(LoginRequest request)
     {
@@ -22,7 +22,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         return user;
     }
 
-    // POST /api/auth/register → 201, és egyből be is lépteti
+    // POST /api/auth/register
     [HttpPost("register")]
     public async Task<ActionResult<UserDto>> Register(RegisterRequest request)
     {
@@ -31,7 +31,7 @@ public class AuthController(IAuthService authService) : ControllerBase
         return CreatedAtAction(nameof(Me), user);
     }
 
-    // POST /api/auth/logout -> 204 deletes cookies
+    // POST /api/auth/logout
     [HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {

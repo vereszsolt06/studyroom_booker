@@ -3,7 +3,6 @@ using studyroom_booker.Models;
 
 namespace studyroom_booker.Services;
 
-// A foglalási szabályok egy helyen, "tiszta" függvényekként (nem nyúlnak az adatbázishoz) → könnyen tesztelhetők
 public static class BookingRules
 {
     public const int OpeningHour = 8;

@@ -19,7 +19,7 @@ public class RoomService(AppDbContext db) : IRoomService
 
         if(room == null)
         {
-            throw new NotFoundException($"Nincs ilyen terem");
+            throw new NotFoundException("Nincs ilyen terem");
         }
 
         return RoomDto.From(room);

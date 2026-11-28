@@ -99,7 +99,10 @@ public class BookingService(AppDbContext db, ICurrentUserService currentUser) : 
         var owner = await db.Users.FindAsync(ownerId) ?? throw new BadRequestException("Nincs ilyen felhasználó.");
 
         var error = BookingRules.Validate(request, room, DateTime.Now);
-        if (error != null) throw new BadRequestException(error);
+        if (error != null)
+        {
+            throw new BadRequestException(error);
+        }
 
         var sameDay = await db.Bookings
             .Include(b => b.Room)

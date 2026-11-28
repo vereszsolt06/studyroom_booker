@@ -22,7 +22,10 @@ public static class SeedData
 
     public static void Seed(AppDbContext db)
     {
-        if (db.Rooms.Any()) return;
+        if (db.Rooms.Any())
+        {
+            return;
+        }
 
         var hasher = new PasswordHasher<User>();
 

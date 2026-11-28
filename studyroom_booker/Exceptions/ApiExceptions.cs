@@ -1,6 +1,5 @@
 ﻿namespace studyroom_booker.Exceptions;
 
-// The service throws them, the global ApiExceptionHandler converts them to HTTP responses
 public abstract class ApiException(int statusCode, string message) : Exception(message)
 {
     public int StatusCode { get; } = statusCode;
